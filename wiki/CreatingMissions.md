@@ -460,7 +460,7 @@ clearance [<message>]
 	[{filter specification...}]
 ```
 
-This gives you landing clearance on the destination and stopover planets of the mission, even if normally you would not be allowed to land there or would have to pay a bribe.
+This gives you landing clearance on the destination and stopover planets of the mission, even if normally you would not be allowed to land there or would have to pay a bribe. Note that this only waives the reputation (`"required reputation"`) and bribe requirements needed to land on a planet. If a planet has [extra landing conditions](MapData#planets) such as from `attributes "requires: <attribute>"` or `to land`, then `clearance` will not bypass these requirements.
 
 If a `clearance` tag appears followed by a message and you hail the destination or stopover planet, that message will be shown as the hail text, landing permission will be granted, and you will not have to pay a bribe. The message will be shown even for friendly planets so that this can be used to customize their hail, e.g. "Welcome back, Captain `<last>`! Everyone's waiting for you at the spaceport."
 
