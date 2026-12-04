@@ -70,9 +70,9 @@ The existing valid vanilla outfit categories are the following:
 
 * `"afterburner effect"`: the [effect](CreatingEffects) that is created for every frame that the afterburner is firing. Afterburner effects can last for multiple frames, leaving a trail behind the ship.
 
-* `"ship explosion" <effect> [<count#>]`: an [effect](CreatingEffects) that will be created when the ship that this outfit is installed on begins exploding. **(v. 0.11.5)**
+* `"ship explosion effect" <effect> [<count#>]`: an [effect](CreatingEffects) that will be created when the ship that this outfit is installed on begins exploding. **(v. 0.11.5)**
 
-* `"ship final explosion" <effect> [<count#>]`: an [effect](CreatingEffects) that will be created when the ship that this outfit is installed on finishes exploding. **(v. 0.11.5)**
+* `"ship final explosion effect" <effect> [<count#>]`: an [effect](CreatingEffects) that will be created when the ship that this outfit is installed on finishes exploding. **(v. 0.11.5)**
 
 * `thumbnail`: the thumbnail image to use for the outfit in the outfitter. Outfit thumbnails should be no larger than 360x360 for the @2x sprite and 180x180 for the normal-resolution sprite. Beginning in **v. 0.11.3**, thumbnails can be animated. See the [sprite data](SpriteData) page for more details.
 
