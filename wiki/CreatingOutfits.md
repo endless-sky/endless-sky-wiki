@@ -767,9 +767,9 @@ An outfit that provides a weapon contains an extra set of attributes inside a `w
 
   * `"die effect" <effect> [<count#>]`: created if this projectile reaches the end of its lifetime without hitting anything.
 
-  * `"kill effect" <effect> [<count#>]`: if this weapon deals the final blow to a target, this replaces the ship's explosion effects as it explodes. **(v. 0.11.5)**
+  * `"kill effect" <effect> [<count#>]`: if this weapon deals the final blow to a target, this replaces the ship's explosion effects. **(v. 0.11.5)**
 
-  * `"kill final effect" <effect> [<count#>]`: if this weapon deals the final blow to a target, this replaces the ship's final explosion effects as it explodes. `"kill effect"` must also be present in order for this effect to be used. **(v. 0.11.5)**
+  * `"kill final effect" <effect> [<count#>]`: if this weapon deals the final blow to a target, this replaces the ship's final explosion effects. **(v. 0.11.5)**
 
 * `"submunition" "<weapon>" <count#>`: if the projectile reaches its end of life, create a new set of projectiles based on the given weapon outfit. The damage and hit force associated with a parent projectile is the sum of both its own damage and hit force attributes, and those of its submunitions, except in the case of self-referential submunitions where only the damage of the parent projectile is used. A count can also be provided to increase the number of new projectiles created. The following lines can optionally be added as a "child" of the submunition:
 
