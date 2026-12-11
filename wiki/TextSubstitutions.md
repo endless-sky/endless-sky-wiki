@@ -63,7 +63,7 @@ A `substitutions` node can be defined in two places. The first place is as a chi
 
 Substitutions search for the text on the left and replace it with the text on the right whenever it is found within a piece of text. Multiple replacements of the same text can be defined, but whichever replacement is evaluated last is the one that gets used.
 
-Beginning in **v. 0.10.9**, custom substitutions can contain phrases and nested substitutions. Nested phrases and substitutions will be expanded recursively (with guards against infinite recursion), meaning that you can have multiple layers of substitutions that reference other substitutions. Phrases are recursively expanded first, then substitutions are recursively expanded, then phrases are recursively expanded again before the substitutions are finally applied to the text.
+Beginning in **v. 0.10.9**, custom substitutions can contain phrases and nested substitutions. Nested phrases and substitutions will be expanded recursively (with guards against infinite recursion), meaning that you can have multiple layers of substitutions that reference other substitutions. Nested phrases are recursively expanded first, then substitutions are recursively expanded. This means that nested phrases can contain nested substitutions, but nested substitutions should not contain any nested phrases, as otherwise they will remain unexpanded.
 
 As mentioned above, you can't use the same label as a [player substitution](#player-substitutions).
 
