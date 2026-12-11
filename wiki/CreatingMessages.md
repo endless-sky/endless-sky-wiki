@@ -36,7 +36,7 @@ text <text>
 phrase <name>
 ```
 
-The contents of the message can be loaded either from a text node, or a named [phrase](CreatingPhrases). [Substitutions](CreatingSubstitutions) (including replacing UI actions with their assigned keys) are supported.
+The contents of the message can be loaded either from a text node, or a named [phrase](CreatingPhrases). [Substitutions](TextSubstitutions) (including replacing UI actions with their assigned keys) are supported.
 
 ```html
 category <name>

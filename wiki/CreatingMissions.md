@@ -247,6 +247,8 @@ Each of these parts of the mission description is described in detail below.
 
 # Text replacements
 
+See the [using text substitutions](TextSubstitutions.md) page for full details on using text replacements. The following details are for the contextual substitutions supported only by missions.
+
 Certain characteristics of a mission, such as the cargo or the destination planet, may be chosen at random. In order to refer to those randomly chosen elements in descriptive text, you can use the following placeholders:
 
 * `<commodity>` = name of commodity being carried
@@ -269,37 +271,20 @@ Certain characteristics of a mission, such as the cargo or the destination plane
 * `<day>` = the deadline in conversational form ("the DDth of Month" or "Month DDth", depending on user settings)
 * `<npc>` = the name of the first ship in the last `npc` block in the mission definition
 * `<npc model>` = the model of the first ship in the last `npc` block in the mission definition **(v. 0.10.0)**
-* `<first>` = your first name
-* `<last>` = your last name
-* `<original first>` = your original first name, from when the pilot was first created **(v. 0.11.1)**
-* `<original last>` = your original last name, from when the pilot was first created **(v. 0.11.1)**
-* `<ship>` = the name of your flagship, or the name of an NPC if used in text that is created by an NPC interaction (e.g. a `conversation` created by an NPC action)
-* `<model>` = the display model of your flagship, or the display model of an NPC if used in text that is created by an NPC interaction **(v. 0.10.9)**
-* `<flagship>` = the name of your flagship in all scenarios **(v. 0.10.14)**
-* `<flagship model>` = the display model of your flagship in all scenarios **(v. 0.10.14)**
-* `<current planet>` = the planet that the player is currently landed on **(v. 0.11.1)**
-* `<current system>` = the system that the player is currently in **(v. 0.11.1)**
-* `<previous planet>` = the planet that the player was landed on prior to the current one **(v. 0.11.1)**
-* `<previous system>` = the system the player was in prior to the current one **(v. 0.11.1)**
-* `<start planet>` = the display name of the planet you started on **(v. 0.11.1)**
-* `<start system>` = the display name of the system containing the planet you started on **(v. 0.11.1)**
-* `<start date>` = the date you started the game, in a short form **(v. 0.11.1)**
-* `<start long date>` = the date you started the game, in a more verbose form **(v. 0.11.1)**
-* `<start credits>` = the amount of credits you started with **(v. 0.11.1)**
-* `<start credit score>` = your starting credit score **(v. 0.11.1)**
-* `<start debt>` = the total amount of debt, of all kinds, that you started with **(v. 0.11.1)**
 
-These placeholders will be substituted in any text in the following places:
-
+These placeholders will be substituted in any text contained within the mission that gets displayed to the player, including but not limited to:
 * the mission name
 * the mission description
-* dialog messages contained in the mission
-* conversations contained in the mission
+* the blocked, clearance, or fine messages
+* dialogs and conversations contained in the mission
 * custom substitutions defined in the mission **(v. 0.10.9)**
+* NPC names
+* names of ships gifted to the player
+* messages or logs contained in the mission
 
 For example, the mission description might be, "Deliver `<cargo>` to `<destination>` by `<date>`."
 
-Missions can also make use of custom text replacements through use of the `substitutions` node. All text replacements aside from `<first>`, `<last>`, and `<ship>` are made when a mission is instantiated, i.e. before the mission is offered. The three exceptions are made on the fly given that the player's name can be changed during a conversation and your flagship can change between mission instantiation and when you reach a conversation or dialog.
+Missions can also make use of custom text replacements through use of the `substitutions` node. All text replacements aside from [player](TextSubstitutions.md#player-substitutions) and [condition](TextSubstitutions.md#condition-substitutions) substitutions are made when a mission is instantiated, i.e. before the mission is offered.
 
 # Basic mission characteristics
 
@@ -365,7 +350,11 @@ cargo (random | <name>) <number#> [<number#> [<probability#>]]
 
 This specifies the cargo that you are carrying. If `<name>` is one of the standard commodity names defined in the "trade" data, it will be replaced by a random one of the specific names for that commodity, e.g. "Food" might be replaced by "canned fruit" or "evaporated milk".
 
+Beginning in **v. 0.10.1**, the cargo name can also use the [nested phrase syntax](TextSubstitutions.md#nested-phrases) to be replaced with one random value from the phrase.
+
 If the given cargo name is the word `random`, a basic commodity type will be chosen based on the relative commodity prices at the source and destination system. That is, it will attempt to pick a commodity that would make sense as an export from the one system to the other.
+
+If the name of the cargo does not match a standard commodity name, a nested phrase, or `random`, then that exact name is what will be displayed.
 
 If two amounts are given instead of one, that means that a random amount should be chosen in between those two numbers (inclusive).
 
@@ -527,7 +516,7 @@ substitutions
 	...
 ```
 
-Beginning with **v. 0.9.15**, this specifies custom text replacements that apply only to the text of the mission they're defined within. Substitutions defined within a mission take precedence over global substitutions and are overtaken in precedence by [hardcoded text replacements](#text-replacements). For more information on custom text replacements, see the [creating substitutions](CreatingSubstitutions) page.
+Beginning with **v. 0.9.15**, this specifies custom text replacements that apply only to the text of the mission they're defined within. Substitutions defined within a mission take precedence over global substitutions and are overtaken in precedence by [hardcoded text replacements](#text-replacements). For more information on custom text replacements, see the [creating substitutions](TextSubstitutions) page.
 
 ```html
 "offer precedence" <value>
