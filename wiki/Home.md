@@ -51,7 +51,7 @@ These pages generally describe the game syntax in accordance with the [data form
 * [Creating fleets](CreatingFleets)
 * [Creating phrases](CreatingPhrases)
 * [Creating starts](Creating-Starts)
-* [Creating text substitutions](CreatingSubstitutions)
+* [Using text substitutions](TextSubstitutions)
 * [Editing interfaces](CreatingInterfaces)
 * [Creating messages](CreatingMessages)
 * [Editing gamerules](Gamerules)
