@@ -28,8 +28,8 @@ Note that these substitutions are considered "reserved," and you will be prevent
 * `<current day>`: The same as `<day>`, but won't be overwritten by another source. **(v. 0.11.5)**
 * `<ship>`: The name of the player's flagship, or the name of an NPC if used in text that is created by an NPC interaction (e.g. a `conversation` created by an NPC action).
 * `<model>`: The display model of the player's flagship, or the display model of an NPC if used in text that is created by an NPC interaction. **(v. 0.10.9)**
-* `<flagship>`: The name of the player's flagship in all scenarios. **(v. 0.10.14)**
-* `<flagship model>`: The display model of the player's flagship in all scenarios. **(v. 0.10.14)**
+* `<flagship>`: The name of the player's flagship. **(v. 0.10.14)**
+* `<flagship model>`: The display model of the player's flagship. **(v. 0.10.14)**
 * `<current planet>`: The planet that the player is currently landed on, if any. **(v. 0.11.1)**
 * `<current system>`: The system that the player is currently in. **(v. 0.11.1)**
 * `<previous planet>`: The planet that the player was landed on prior to the current one. **(v. 0.11.1)**
@@ -55,7 +55,7 @@ substitutions
 	...
 ```
 
-A `substitutions` node can be defined in two places. The first place is as a child of a `missions` node, as described in [creating missions](CreatingMissions#text-replacements). Substitutions defined in this way apply only to the mission they are defined within. The second way to define substitutions is with the `substitutions` node being a root node. Substitutions defined in this way are applied globally to all text.
+A `substitutions` node can be defined in two places. The first place is as a child of a `missions` node, as described in the [creating missions](CreatingMissions#text-replacements) page. Substitutions defined in this way apply only to the mission they are defined within. The second way to define substitutions is with the `substitutions` node being a root node. Substitutions defined in this way are applied globally to all text.
 
 ```html
 <text> <replacement>
@@ -103,7 +103,7 @@ Given the following conditions and text:
 	`"I need &[playtime@abc] of your life."`
 ```
 
-The above example will appear as:
+You will get:
 ```js
 	`"I need 5,000 cows tomorrow"`
 	`"I need 5,000 tons of cows tomorrow."`
@@ -118,7 +118,7 @@ This feature was first added in **v. 0.10.1** to mission conversations, and expa
 
 ### Command Substitutions
 
-Command substitutions also take the form of `<label>`, and are used to convert the name of a command (as seen in the controls menu) into the name of the key that activates that command. For example, `<Initiate hyperspace jump>` would become `"J"` it that was the key that the player had mapped to that command.
+Command substitutions also take the form of `<label>`, and are used to convert the name of a command (as seen in the controls menu) into the name of the key that activates that command. For example, `<Initiate hyperspace jump>` would become `"J"` if that was the key that the player had mapped to that command.
 
 Prior to **v. 0.11.5**, only help dialogs and messages supported this substitution type.
 
@@ -147,10 +147,10 @@ The following locations within the game support all of the text substitutions de
 - Planet hails, including [tribute messages](MapData.md#tribute).
   - `<planet>`: The name of the planet. **(v. 0.11.5)**
   - `<government>`: The name of the planet's government. **(v. 0.11.5)**
-  - `<credits>`: The number of credits paid by this planet per day as tribute upon dominating it. Added in **v. 0.11.1** for only the message sent when a planet surrenders, and expanded to work in all planet hails in **v. 0.11.5.**
+  - `<credits>`: The number of credits paid by this planet per day as tribute upon dominating it. Added in **v. 0.11.1** for only the message sent when a planet surrenders, and expanded to work in all planet hails in **v. 0.11.5**.
 - [Messages](CreatingGovernments.md#illegals-and-atrocities) that appear when you are scanned with illegal items. **(v. 0.11.5)**
 - UI tooltips and help dialogs. **(v. 0.11.5)**
-  - Exceptions: tooltips do not support player/condition substitutions.
+  - Exception: tooltips do not support player/condition substitutions.
 
 # Examples
 
@@ -245,7 +245,7 @@ substitutions
 
 The above substitutions would replace `<net worth>` with "poor", unless the player's net worth condition is above 100m credits, in which case the replacement would become "rich". Should the player's net worth drop, then the "poor" replacement would be used again.
 
-Since substitutions are evaluated in the order they are defined, one must be careful with how they order conditional substitutions. For example, if instead of defining the "poor" replacement first, the "rich" replacement were defined first, then the "poor" replacement would always overwrite the "rich" replacement, since an empty condition set is always true. Similarly, if there were some third replacement with a condition of `"net worth" >= 1000000`, then that would need to be defined between the two in the example, as if it were defined first then it would be overwritten by "poor," and if it were defined last then it would always overwrite "rich."
+Since substitutions are evaluated in the order they are defined, you must be careful with how you order conditional substitutions. For example, if instead of defining the "poor" replacement first, the "rich" replacement were defined first, then the "poor" replacement would always overwrite the "rich" replacement, since an empty condition set is always true. Similarly, if there were some third replacement with a condition of `"net worth" >= 1000000`, then that would need to be defined between the two in the example, as if it were defined first then it would be overwritten by "poor," and if it were defined last then it would always overwrite "rich."
 
 ### Changing substitutions through events
 
