@@ -746,7 +746,7 @@ Starting in **v. 0.10.1**, `on *` nodes can be added to NPCs to trigger actions 
 * `"scan outfits"`: Every ship in the NPC has had its outfits scanned. Will not repeat on subsequent scan actions.
 * `provoke`: Any ship in the NPC is provoked. A ship is provoked when it is friendly and then you intentionally damage it. Will not repeat on subsequent provoke actions.
 * `encounter`: Any ship in the NPC is encountered by your flagship. A ship is encountered if your flagship and the NPC ship are in the same system and are both targetable (i.e. not in hyperspace, not in the middle of taking off from a planet, and not cloaked). Will not repeat on subsequent encounter actions. **(v. 0.10.5)**
-* `bribe`: Any ship in the NPC is bribed. Bribing a ship that isn't in the NPC but shared the same government will not trigger this action. Will not repeat on subsequent bribe actions. **(v. 0.11.5)**
+* `bribe`: Any ship in the NPC is bribed. Bribing a ship that isn't in the NPC but belongs to the same government will not trigger this action. Will not repeat on subsequent bribe actions. **(v. 0.11.5)**
 
 The following actions can occur when one of the above triggers are met.
 
