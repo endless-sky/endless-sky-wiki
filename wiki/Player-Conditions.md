@@ -182,7 +182,15 @@ Pilot information:
 
 Account information:
 * `"net worth"` is your net worth, the sum of the worth of all your ships and outfits plus your current account balance minus any outstanding mortgages, fines, salaries, or maintenance.
-* `"unpaid mortgages"`, `"unpaid fines"`, `"unpaid salaries"`, and `"unpaid maintenance"` are the value of your current outstanding mortgages, fines, salaries, and maintenance.
+* The following conditions return your current outstanding payments of various types, matching the "Type" column in the bank:
+  * `"unpaid mortgages"`
+  * `"unpaid fines"`
+  * `"unpaid debt"` refers only to bank payments with the "Debt" type, which are granted by the `debt` keyword of [mission actions](CreatingMissions#mission-action-triggers). **(v. 0.10.7)**
+  * `"unpaid death benefits"` **(v. 0.11.5)**
+  * `"unpaid crew bonuses"` **(v. 0.11.5)**
+  * `"unpaid salaries"`
+  * `"unpaid maintenance"`
+  * `"total debt"` is the sum of all of the above conditions. **(v. 0.11.5)**
 * `"credit score"` is the credit score you have with the bank.
 
 Date information:
