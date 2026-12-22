@@ -289,6 +289,8 @@ Key bindings can be viewed and changed by clicking on the "Preferences..." butto
 
 ## Default key bindings
 
+Beginning in **v. 0.11.5**, you can revert to the default control scheme at any time from the controls menu in game. For versions prior to that, you can refer to the bindings listed below if you want to revert to the default key bindings.
+
 ### Navigation
 
 Command | Default key
@@ -358,7 +360,6 @@ Pause | P
 Show help | F1
 View message log | /
 Toggle performance info | F3
-
 
 ## Keyboard shortcuts
 
@@ -439,7 +440,8 @@ You can press Escape or Control + W to close most dialogs and panels.
 
 When being offered a special mission, pressing the map key brings up the map with the mission's destination indicated with a large white pointer.
 
-### Note for Linux users: 
+### Note for Linux users:
+
 Certain keyboard combinations may be mapped by the window manager and thus will not work without some workarounds:
 - Gnome window manager:
   - (Control-Alt-Shift-r), this will conflict with the default setting for the screen recorder. In order to use this shortcut, you will need to remap the screen recorder under Settings to something else, e.g: Control-Super-Shift-r.
