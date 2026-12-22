@@ -112,8 +112,9 @@ planet <name>
 		to service <recharge-type>...
 			<condition-set>
 		news
-		description <text>
+		"landing payment" (fee | bribe)
 		landscape <sprite>
+		description <text>
 	government <name>
 	shipyard <name>
 	outfitter <name>
@@ -522,6 +523,8 @@ planet <name>
 		to service <recharge-type>...
 			<condition-set>
 		news
+		"landing payment" (fee | bribe)
+		landscape <sprite>
 		description <text>
 	government <name>
 	shipyard <name>
@@ -641,8 +644,9 @@ port [<name>]
 	to service <recharge-type>...
 		<condition-set>
 	news
-	description <text>
+	"landing payment" (fee | bribe)
 	landscape <sprite>
+	description <text>
 ```
 
 Beginning in **v. 0.10.5**, how exactly the port of a planet behaves can be controlled more precisely using the `port` keyword. The `spaceport` keyword is still supported and is shorthand for a port named "Spaceport" with all recharge and service capabilities.
@@ -665,9 +669,11 @@ If a port has no `services` node, then it will not offer any services. As with `
 
 By default, ports don't display spaceport news when you enter them. To display news, add the `news` token.
 
-The description text of a port behaves the same way as the text following a `spaceport` node, and is the text that appears when you click the port button.
+Beginning in **v. 0.11.5**, the `"landing payment"` node can be used to determine the language used when paying to land on a friendly planet. By default and if the `"landing payment"` is `fee`, if landing access to a planet is restricted (either due to the `to bribe` node described below or a `"required reputation"` node on the planet) and you are able to pay to land, the UI will say `"Pay landing fee"`. If the `"landing payment"` is set to `bribe` or the planet is hostile, then the UI will say `"Pay bribe"`.
 
 Beginning in **v. 0.11.1**, a `landscape` node can be used to provide a single custom sprite to display when the player clicks the Spaceport button.
+
+The description text of a port behaves the same way as the text following a `spaceport` node, and is the text that appears when you click the port button.
 
 Beginning in **v. 0.11.0**, condition sets can be used to further control the behavior of a port based on the player's current [conditions](https://github.com/endless-sky/endless-sky/wiki/Player-Conditions).
 
