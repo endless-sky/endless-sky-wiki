@@ -134,7 +134,7 @@ The following locations within the game support all of the text substitutions de
 - All [mission-related](CreatingMissions.md) text, including the mission's name and description, any dialogs, conversations, or log entries created by the mission, the names of NPCs or ships gifted to the player from the mission, and more.
   - See the page on creating missions for the supported contextual substitutions.
 - Planet and spaceport [descriptions](MapData.md#planets). **(v. 0.11.5)**
-  - `<planet>`: The name of the planet. **(v. 0.11.5)**
+  - `<planet>`: The name of the planet.
   - `<government>`: The government of the planet.
 - [Spaceport news](CreatingNews.md). **(v. 0.11.5)**
   - `<planet>`: The planet you're in the spaceport of.
