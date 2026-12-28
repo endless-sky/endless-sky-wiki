@@ -235,6 +235,18 @@ disable event
 	"war begins"
 ```
 
+## Image Subfolders
+
+Some subfolders within the images folder have special behavior tied to them, meaning that you should choose which subfolder your images go into based off of how you intend to use them.
+
+* `asteroid` and `ship` are the only folders that will generate [collision masks](CollisionDetection). If you try to create a ship that uses an image from a different folder, it will not be able to be hit by projectiles. 
+* The game will report a warning for images in the `ship`, `thumbnail`, or `outfit` folders that have odd dimensions. The game renders these at half the size of their sprite's dimensions when they are used in their intended context, and rendering a sprite with odd dimensions at 50% scale can result in a blurry image. This is done because these are expected to be highly detailed sprites that should look good at various zoom levels. This also means that if you try to do something like use a ship as a planet sprite, the planet will appear twice as big compared to a ship using the same sprite, given you haven't adjusted the [`scale` of the sprite data](SpriteData#scale).
+* Starting in **v. 0.11.5**, images in the `_menu`, `font`, `label`, `map`, and `ui` folders will remain loaded by the game at all times. All other folders will only have their images loaded by the game as they are needed. Placing a large number of unrelated images in these folders can harm the game's performance.
+  * Prior to this version, the game's behavior was to always load every image except for those in the `land` folder, or, if the "Defer loading images" setting (available from **v. 0.11.1** to **v. 0.11.4**) was true, in the `thumbnail`, `outfit`, `scene`, `star`, and `planet` folders. For older versions of the game, placing unrelated images in these folders and using them outside of their expected context (for example, putting a weapon projectile in the `land` folder) would result in an invisible image or a black rectangle where the image was supposed to render due to the game not expecting to have to load that asset in that context.
+  * The inverse of this remains true. That is, putting an image you intend to use in the UI in something like the `scene` folder will result in that image remaining unloaded when it attempts to render.
+
+For the best results, images in your plugin should be placed in the same subfolder as similar images in the base game.
+
 ## Swizzles
 
 Since **v. 0.10.13**:
