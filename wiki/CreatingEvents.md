@@ -273,7 +273,7 @@ substitution
 		[<condition set>]
 	...
 ```
-Adds a new global substitution. If a previous global replacement existed with the same text and the new substitution has no condition set, then the new replacement will always be used. Consult the [substitutions](CreatingSubstitutions) page for more information.
+Adds a new global substitution. If a previous global replacement existed with the same text and the new substitution has no condition set, then the new replacement will always be used. Consult the [substitutions](TextSubstitutions) page for more information.
 
 # Modifying player conditions
 
