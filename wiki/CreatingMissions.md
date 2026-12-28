@@ -136,7 +136,11 @@ mission <name>
 			(has | not) <condition>
 			(and | or)
 				...
-		on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter)
+		on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter | bribe)
+			("mark for despawn" | "unmark for despawn")
+			personality <type>...
+			government <name>
+			"self destruct"
 			...
 		government <name>
 		"cargo settings"
@@ -634,8 +638,11 @@ npc (save | kill | board | assist | disable | "scan cargo" | "scan outfits" | ev
 		(has | not) <condition>
 		(and | or)
 			...
-	on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter)
-		...
+	on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter | bribe)
+		("mark for despawn" | "unmark for despawn")
+		personality <type>...
+		government <name>
+		"self destruct"
 	government <name>
 	"cargo settings"
 		...
@@ -680,6 +687,8 @@ npc (save | kill | board | assist | disable | "scan cargo" | "scan outfits" | ev
 		...
 ```
 
+### NPC Objectives
+
 Each `npc` tag may have one or more tags following it, specifying what the player must do with the given NPC:
 
 * `save`: The mission fails if the given NPC is destroyed.
@@ -693,6 +702,8 @@ Each `npc` tag may have one or more tags following it, specifying what the playe
 * `accompany`: You can only complete the mission if all members of this NPC are in the same system as you. Prior to **v. 0.10.0**, the `accompany` tag also implicitly had the behavior of the `save` tag. Now, ships that have been destroyed or captured don't count toward the accompany objective, and the `save` tag must be given to npc ships that you want to both be alive and with the player.
 * `capture`: To complete the mission, the player must capture the given NPC. Capturing an NPC also counts as destroying it for the purposes of the mission, so this objective can't be combined with an objective like accompany or save.
 * `provoke`: To complete the mission, the player must provoke the given NPC. Provocation occurs when an NPC is friendly and is made hostile by the player attacking it.
+
+### NPC Spawn/Despawn Conditions
 
 ```html
 "in flight spawning"
@@ -713,9 +724,14 @@ Should an NPC have a `to (spawn | despawn)` as well as an objective (e.g. `save`
 
 When combined with an `action` node in a [`conversation`](WritingConversations), this can allow the choices a player makes in a conversation to alter whether NPCs spawn after the mission is accepted.
 
+### NPC Trigger Actions
+
 ```html
-on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter)
-	...
+on (kill | board | assist | disable | "scan cargo" | "scan outfits" | capture | provoke | destroy | encounter | bribe)
+	("mark for despawn" | "unmark for despawn")
+	personality <type>...
+	government <name>
+	"self destruct"
 ```
 
 Starting in **v. 0.10.1**, `on *` nodes can be added to NPCs to trigger actions on various state changes for the NPC. The current triggers are as follows and trigger under these conditions:
@@ -728,10 +744,39 @@ Starting in **v. 0.10.1**, `on *` nodes can be added to NPCs to trigger actions 
 * `disable`: Every ship in the NPC has been disabled. Will not repeat on subsequent disable actions.
 * `"scan cargo"`: Every ship in the NPC has had its cargo scanned. Will not repeat on subsequent scan actions.
 * `"scan outfits"`: Every ship in the NPC has had its outfits scanned. Will not repeat on subsequent scan actions.
-* `provoke`: Any ship in the NPC is provoked. Will not repeat on subsequent provoke actions.
+* `provoke`: Any ship in the NPC is provoked. A ship is provoked when it is friendly and then you intentionally damage it. Will not repeat on subsequent provoke actions.
 * `encounter`: Any ship in the NPC is encountered by your flagship. A ship is encountered if your flagship and the NPC ship are in the same system and are both targetable (i.e. not in hyperspace, not in the middle of taking off from a planet, and not cloaked). Will not repeat on subsequent encounter actions. **(v. 0.10.5)**
+* `bribe`: Any ship in the NPC is bribed. Bribing a ship that isn't in the NPC but belongs to the same government will not trigger this action. Will not repeat on subsequent bribe actions. **(v. 0.11.5)**
 
-For details on actions that can be run by these nodes, see the [Triggers](CreatingMissions#triggers) section.
+The following actions can occur when one of the above triggers are met.
+
+```html
+("mark for despawn" | "unmark for despawn")
+```
+
+Added in **v. 0.11.5**. This NPC will be marked or unmarked for despawning. Marking an NPC for despawning has the same behavior as if a `to despawn` node's condition were met, meaning that the ships in the NPC will despawn the next time they or the player land. If a ship has been marked for despawning, another action can cause it to become unmarked. If a ship has a `to despawn` node, using `"unmark for despawn"` won't prevent `to despawn` conditions that have been met from despawning the ship.
+
+```html
+personality <type>...
+```
+
+Added in **v. 0.11.5**. The ship in this NPC will change to the given personality.
+
+```html
+government <name>
+```
+
+Added in **v. 0.11.5**. The ships in this NPC will change to the given givernment.
+
+```html
+"self destruct"
+```
+
+Added in **v. 0.11.5**. Every ship in this NPC will self destruct.
+
+`on *` nodes for NPCs can also use all the same actions that missions can use as described in the [Triggers](#mission-action-triggers) section.
+
+### Other NPC Settings
 
 ```html
 government <name>
