@@ -151,6 +151,10 @@ The following locations within the game support all of the text substitutions de
 - [Messages](CreatingGovernments.md#illegals-and-atrocities) that appear when you are scanned with illegal items. **(v. 0.11.5)**
 - UI tooltips and help dialogs. **(v. 0.11.5)**
   - Exception: tooltips do not support player/condition substitutions.
+- [Start descriptions](Creating-Starts). **(v. 0.11.5)**
+  - Does not support player/condition substitutions since it's outside of the context of a player.
+- [Announcements](Creating-Announcements). **(v. 0.11.5)**
+  - Does not support player/condition substitutions since it's outside of the context of a player.
 
 # Examples
 
