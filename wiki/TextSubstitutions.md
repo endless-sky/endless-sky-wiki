@@ -150,7 +150,11 @@ The following locations within the game support all of the text substitutions de
   - `<credits>`: The number of credits paid by this planet per day as tribute upon dominating it. Added in **v. 0.11.1** for only the message sent when a planet surrenders, and expanded to work in all planet hails in **v. 0.11.5**.
 - [Messages](CreatingGovernments.md#illegals-and-atrocities) that appear when you are scanned with illegal items. **(v. 0.11.5)**
 - UI tooltips and help dialogs. **(v. 0.11.5)**
-  - Exception: tooltips do not support player/condition substitutions.
+  - Exception: tooltips do not support player substitutions. Condition substitutions can only access global conditions.
+- [Start descriptions](Creating-Starts). **(v. 0.11.5)**
+  - Does not support player substitutions since it's outside of the context of a player. Condition substitutions can only access global conditions.
+- [Announcements](Creating-Announcements). **(v. 0.11.5)**
+  - Does not support player substitutions since it's outside of the context of a player. Condition substitutions can only access global conditions.
 
 # Examples
 

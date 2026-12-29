@@ -49,6 +49,7 @@
 * [Creating fleets](CreatingFleets)
 * [Creating phrases](CreatingPhrases)
 * [Creating starts](Creating-Starts)
+* [Creating announcements](Creating-Announcements)
 * [Using text substitutions](TextSubstitutions)
 * [Editing interfaces](CreatingInterfaces)
 * [Creating messages](CreatingMessages)
