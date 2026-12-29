@@ -35,7 +35,7 @@ Announcements can be made to popup when they are available to display to the pla
 
 `"display order"` is a number that determines the order that the announcement should be displayed within its section, ordered from lowest to highest. If an announcement isn't defined with a `"display order"`, then it will be given one automatically from a counter that increments by 1 for every new announcement that is defined, meaning that the default behavior of announcements is to display in the order they are defined.
 
-A `to display` condition set can be used to limit when an announcement becomes visible based on a player's global conditions (see `"global: "` on the [Player Conditions](Player-Conditions#modifiable) page).
+A `to display` condition set can be used to limit when an announcement becomes visible. Any conditions specified here refer to global conditions (see `"global: "` on the [Player Conditions](Player-Conditions#modifiable) page), and do not need or allow the use of the `"global: "` prefix, since the global conditions are accessed directly and are the only conditions able to be used.
 
 Announcements that have already been displayed to the player will be recorded in their global conditions (`"announcement: <name>"`) so that they do not pop up again. There is an "Announcement popups" preference that can be turned off to prevent the main menu from creating popups.
 
