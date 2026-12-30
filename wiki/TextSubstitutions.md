@@ -152,9 +152,9 @@ The following locations within the game support all of the text substitutions de
 - UI tooltips and help dialogs. **(v. 0.11.5)**
   - Exception: tooltips do not support player substitutions. Condition substitutions can only access global conditions.
 - [Start descriptions](Creating-Starts). **(v. 0.11.5)**
-  - Does not support player substitutions since it's outside of the context of a player. Condition substitutions can only access global conditions.
+  - Do not support player substitutions since they are outside of the context of a player. Condition substitutions can only access global conditions.
 - [Announcements](Creating-Announcements). **(v. 0.11.5)**
-  - Does not support player substitutions since it's outside of the context of a player. Condition substitutions can only access global conditions.
+  - Do not support player substitutions since they are outside of the context of a player. Condition substitutions can only access global conditions.
 
 # Examples
 
