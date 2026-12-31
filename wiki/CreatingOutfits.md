@@ -132,17 +132,21 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
   * `"shield fuel"`: the amount of fuel that shield regeneration consumes when recharging at the full rate. **(v. 0.9.9)** Beginning in **v. 0.9.13**, this value is capable of being negative, causing shield generation to grant fuel.
 
-  * `"shield delay"`: the number of frames that must pass without taking shield damage in order for shield generation to begin. **(v. 0.9.13)** Beginning in **v. 0.10.7**, this only impacts the delayed shield attributes described below.
+  * `"shield delay"`: the number of frames that must pass without taking shield damage in order for shield generation to begin. **(v. 0.9.13)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed shield attributes described below. Starting in **v. 0.11.5**, this only impacts the individual outfit that the attribute is on.
 
-  * `"depleted shield delay"`: the number of frames that must pass after the shields have been depleted (i.e. reached 0) in order for shield generation to begin. **(v. 0.9.13)** Beginning in **v. 0.10.7**, this only impacts the delayed shield attributes described below.
+  * `"depleted shield delay"`: the number of frames that must pass after the shields have been depleted (i.e. reached 0) in order for shield generation to begin. **(v. 0.9.13)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed shield attributes described below. Starting in **v. 0.11.5**, this only impacts the individual outfit that the attribute is on.
 
-  * `"delayed shield generation"`: shield generation that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed shield generation"`: shield generation that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"shield generation"` and print a deprecation warning.
 
-  * `"delayed shield energy"`: shield energy that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed shield energy"`: shield energy that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"shield energy"` and print a deprecation warning.
 
-  * `"delayed shield heat"`: shield heat that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed shield heat"`: shield heat that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"shield heat"` and print a deprecation warning.
 
-  * `"delayed shield fuel"`: shield fuel that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed shield fuel"`: shield fuel that is only active when the above shield delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"shield fuel"` and print a deprecation warning.
 
   * `"docked shield generation"`: shield generation that is only applied to fighters docked within a carrier. **(v. 0.11.5)**
 
@@ -168,17 +172,25 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
   * `"hull fuel"`: the amount of fuel that hull repair consumes when recharging at the full rate. **(v. 0.9.9)** Beginning in **v. 0.9.13**, this value is capable of being negative, causing hull repairs to grant fuel.
 
-  * `"repair delay"`: the number of frames that must pass without taking hull damage in order for hull repairs to begin. **(v. 0.9.13)** Beginning in **v. 0.10.7**, this only impacts the delayed hull repair attributes described below.
+  * `"repair delay"`: the number of frames that must pass without taking hull damage in order for hull repairs to begin. **(v. 0.9.13)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed hull repair attributes described below.
+    
+    * Starting in **v. 0.11.5**, this only impacts the individual outfit that the attribute is on.
 
-  * `"disabled repair delay"`: the number of frames that must pass without taking hull damage after the ship has been disabled in order for hull repairs to begin. Note that the delay timers for both hull and shields do not decrease while the ship is unable to repair itself (i.e. it is disabled), so this attribute is the time after the ship has been assisted for repairs to start. **(v. 0.9.13)** Beginning in **v. 0.10.7**, this only impacts the delayed hull repair attributes described below.
+  * `"disabled repair delay"`: the number of frames that must pass without taking hull damage after the ship has been disabled in order for hull repairs to begin. Note that the delay timers for both hull and shields do not decrease while the ship is unable to repair itself (i.e. it is disabled), so this attribute is the time after the ship has been assisted for repairs to start. **(v. 0.9.13)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed hull repair attributes described below.
+    
+    * Starting in **v. 0.11.5**, this only impacts the individual outfit that the attribute is on.
 
-  * `"delayed hull repair rate"`: hull repair rate that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed hull repair rate"`: hull repair rate that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull repair rate"` and print a deprecation warning.
 
-  * `"delayed hull energy"`: hull energy that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed hull energy"`: hull energy that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull energy"` and print a deprecation warning.
 
-  * `"delayed hull heat"`: hull heat that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed hull heat"`: hull heat that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull heat"` and print a deprecation warning.
 
-  * `"delayed hull fuel"`: hull fuel that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**
+  * ~~`"delayed hull fuel"`: hull fuel that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull fuek"` and print a deprecation warning.
 
   * `"docked hull repair rate"`: hull repair rate that is only applied to fighters docked within a carrier. **(v. 0.11.5)**
 
@@ -572,9 +584,13 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
   * `"cloak hull protection"`: how much more `"hull protection"` a ship has while cloaked. **(v. 0.10.7)**
 
-  * `"cloaking shield delay"`: increases the number of frames until delayed shield generation can activate by this much for every frame a ship is cloaked. If this value is less than 1, this is the chance that the delay will be increased by 1 every frame. **(v. 0.10.7)**
+  * `"cloaking shield delay"`: increases the number of frames until shield generation can activate by this much for every frame a ship is cloaked. If this value is less than 1, this is the chance that the delay will be increased by 1 every frame. **(v. 0.10.7)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed shield attributes. Starting in **v. 0.11.5**, this impacts all shield generation outfits.
 
-  * `"cloaking repair delay"`: increases the number of frames until delayed hull repair can activate by this much for every frame a ship is cloaked. If this value is less than 1, this is the chance that the delay will be increased by 1 every frame. **(v. 0.10.7)**
+  * `"cloaking repair delay"`: increases the number of frames until hull repair can activate by this much for every frame a ship is cloaked. If this value is less than 1, this is the chance that the delay will be increased by 1 every frame. **(v. 0.10.7)**
+  
+    * From **v. 0.10.7** to **v. 0.11.4**, this only impacts the delayed hull repair attributes. Starting in **v. 0.11.5**, this impacts all hull repair outfits.
 
   * `"cloak phasing"`: the chance that a projectile will phase through this ship while cloaked. **(v. 0.10.7)**
 
