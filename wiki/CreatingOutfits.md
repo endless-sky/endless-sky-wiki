@@ -190,7 +190,7 @@ Unless otherwise stated, other outfit attributes will stack additively between m
 
   * ~~`"delayed hull heat"`: hull heat that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull heat"` and print a deprecation warning.
 
-  * ~~`"delayed hull fuel"`: hull fuel that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull fuek"` and print a deprecation warning.
+  * ~~`"delayed hull fuel"`: hull fuel that is only active when the above repair delay timers have hit zero. **(v. 0.10.7)**~~ Beginning in **v. 0.11.5**, this will be converted to `"hull fuel"` and print a deprecation warning.
 
   * `"docked hull repair rate"`: hull repair rate that is only applied to fighters docked within a carrier. **(v. 0.11.5)**
 
